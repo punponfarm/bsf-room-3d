@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ห้องเลี้ยงหนอน BSF ของครูบี 3 มิติ</title>
+<meta name="claude:search" content="โมเดล 3 มิติของห้องเลี้ยงหนอน BSF แบบหมุน ซูม และแตะดูทีละโซนได้ในมือถือ แสดงกรงผสมพันธุ์ ห้องฟักบิน พื้นสโลปกับร่องหนอนดำ ชั้นเลี้ยงแบบคอนโด มุ้งลวด ร่องน้ำกันมด และมุมถังอาหาร เป็นแบบจำลองห้องเลี้ยงแมลงสำหรับคนที่อยากเริ่มฟาร์มหนอน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe4,#1b1a16);--ink:light-dark(#2b2620,#ece6d8);--soft:light-dark(#6b6254,#b3ab99);--olive:#5d6b2f;--card:light-dark(#fffaf0,#25231e);--line:light-dark(#ddd3bf,#3a372f);--acc:#b5651d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--olive);color:#f6f1e3;padding:20px 16px 18px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(26px,5vw,44px)/1.1 Prompt,sans-serif;margin:0 0 6px}
+header p{margin:0;opacity:.9}
+#stage{position:relative;height:min(62vh,640px);background:light-dark(#e9e1d0,#12110e)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-100%);background:rgba(43,38,32,.86);color:#fff;font:600 13px/1.25 Prompt,sans-serif;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:auto;cursor:pointer;border:0}
+.lb.on{background:var(--acc)}
+.lb.hid{display:none}
+#hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--soft);background:var(--card);padding:4px 10px;border-radius:20px}
+#reset{position:absolute;right:12px;bottom:10px;font:600 14px Prompt,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+main{padding:16px}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+#chips button{font:500 15px Prompt,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#chips button.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#info{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:120px}
+#info h2{font:600 22px/1.2 Prompt,sans-serif;margin:0 0 4px;color:var(--olive)}
+:root[data-theme=dark] #info h2{color:#a9bb63}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #info h2{color:#a9bb63}}
+#info .sz{color:var(--acc);font-weight:600;margin:0 0 8px}
+#info p{margin:0 0 6px;max-width:70ch}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:18px 0 6px;font:500 14px Prompt,sans-serif}
+.flow span{background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+.flow i{font-style:normal;color:var(--acc)}
+small{display:block;color:var(--soft);margin-top:14px;font-size:13px}
+</style>
+</head>
+<body>
+<header><div>
+<h1>ห้องเลี้ยงหนอน BSF ของครูบี</h1>
+<p>ปันผลฟาร์ม เชียงใหม่ · อาคาร 5 × 10 ม. · หมุน ซูม แล้วแตะป้ายเพื่อดูแต่ละโซน</p>
+</div></header>
+<div id="stage"><div id="labels"></div><span id="hint">กำลังโหลดโมเดล…</span><button id="reset">มุมมองทั้งห้อง</button></div>
+<main>
+<div id="chips"></div>
+<div id="info"></div>
+<div class="flow"><span>ถังเศษอาหาร</span><i>→</i><span>ชั้นเลี้ยงคอนโด</span><i>→</i><span>เทบนพื้นสโลป</span><i>→</i><span>หนอนดำไต่ลงร่อง</span><i>→</i><span>ดักแด้ในห้องฟักบิน</span><i>→</i><span>ไข่</span><i>→</i><span>รอบใหม่</span></div>
+<small>จากพิมพ์เขียวลายมือและคำอธิบายของครูบี ขนาดแต่ละส่วนเป็นค่าประมาณ ปรับตามพื้นที่จริงได้ ไม่ใช่แบบก่อสร้าง</small>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+// x: 0 = ทิศตะวันออก → 5 = ทิศตะวันตก ; z: 0 = ทิศใต้ → 10 = ทิศเหนือ
+// ห้องฟักบิน z 0–3, ห้องเลี้ยงหนอน z 3–10
+const zones=[
+ {id:'door',name:'ประตูทางเข้า',sz:'ผนังทิศตะวันออก ฝั่งเหนือ',at:[0,2.2,9.1],cam:[2.6,2.4,9.6],
+  t:['เดินเข้าห้องเลี้ยงจากประตูนี้ พื้นทั้งห้องเป็นปูนขัดมัน ล้างทำความสะอาดง่าย','กดปุ่ม "เดินเข้าห้อง" เพื่อดูมุมเดียวกับที่ครูบีเห็นตอนเปิดประตู']},
+ {id:'food',name:'ถังเศษอาหาร',sz:'ตรงหน้าประตู · 10 ถัง',at:[3.1,1.1,9.45],cam:[1.3,2.3,7.4],
+  t:['เศษอาหารเตรียมไว้ล่วงหน้า กรองน้ำออกแล้ว เหลือแต่กากอาหาร ปิดฝาสนิทรอใช้','กรองน้ำออกก่อนช่วยให้อาหารในกระบะไม่แฉะ หนอนไม่ไต่หนี และกลิ่นน้อยลง']},
+ {id:'tool',name:'ชั้นวางอุปกรณ์ทำงาน',sz:'มุมในสุด ทิศตะวันตกเฉียงเหนือ',at:[4.65,1.9,9.2],cam:[2.6,2.2,8],
+  t:['ที่เขี่ย ที่ตัก ถ้วยตักไข่ และอุปกรณ์ทั้งหมดวางรวมไว้ที่เดียว หยิบใช้ง่าย ไม่ปนกับอาหาร']},
+ {id:'slope',name:'พื้นสโลป 3 ช่อง',sz:'ช่องละราว 1 × 1 ม. · ปูนขัดมัน',at:[.65,.8,5],cam:[3.2,2.6,5],
+  t:['กระบะไหนที่หนอนแก่แล้ว อาหารแห้งร่วน พร้อมแยก ครูบียกจากชั้นเลี้ยงมาเทบนพื้นนี้','หนอนดำจะไต่หาที่แห้งลงไปตามพื้นเอียงเอง ไม่ต้องร่อน พื้นต้องขัดมัน ไม่อย่างนั้นหนอนจะชอนไชตามผนัง']},
+ {id:'trench',name:'ร่องหนอนดำ',sz:'กว้างราว 20 ซม. ริมพื้นสโลป',at:[1.3,.5,5],cam:[2.8,1.6,6.6],
+  t:['หนอนดำที่ไต่ลงมารวมกันในร่องนี้ ตักเก็บได้เลย เอาไปทำพ่อแม่พันธุ์ในห้องฟักบิน หรือใช้เป็นอาหารสัตว์','ขนาดร่องปรับตามที่ทำงานถนัดได้ ของครูบีเว้นไว้ราว 20 ซม.']},
+ {id:'shelf',name:'ชั้นเลี้ยงแบบคอนโด',sz:'ฝั่งทิศตะวันตก · 4 แถว · แถวละ 4 ชั้น · ชั้นละ 4–5 กระบะ',at:[3.95,2.25,5.4],cam:[1.2,2.5,8.2],
+  t:['เลี้ยงหนอนในกระบะซ้อนเป็นชั้น ๆ เหมือนคอนโด ใช้พื้นที่แนวตั้งได้คุ้ม กระบะขนาดมาตรฐานแบบกระบะเก็บจาน ใส่อาหารได้ไม่เกินครั้งละ 3 กก.','ห้องนี้รับเศษอาหารราว 40 ถังต่อสัปดาห์ ถังละ 10–20 กก. รวมแล้วราว 3 ตันต่อเดือน','ผนังฝั่งนี้เปิดโล่งรับลม ช่วยระบายความร้อนและความชื้นจากกระบะ']},
+ {id:'wall',name:'ผนัง มุ้งลวด และพัดลม',sz:'ห้องเลี้ยง ทิศเหนือ ตะวันออก ตะวันตก',at:[5,1.8,7.2],cam:[-1.8,2.6,12.6],
+  t:['ช่วงล่างก่ออิฐบล็อก 2 ก้อน สูงราว 40–50 ซม. เหนือขึ้นไปจนถึงเพดานเป็นมุ้งลวดกันแมลงวันบ้าน ด้านนอกอีกชั้นเป็นตะแกรงลวดกัลวาไนซ์ กันนก หนู จิ้งจก กิ้งก่า','ช่องใต้หลังคาปิดกันนกทุกด้าน เหนือถังอาหารฝั่งเหนือมีพัดลมระบายอากาศ 1 จุด เปิดไล่ความร้อนช่วงกลางวัน']},
+ {id:'fly',name:'ห้องฟักบิน',sz:'ฝั่งทิศใต้ · ราว 3 × 5 ม.',at:[2.5,2.6,1.4],cam:[2.5,4.2,6],
+  t:['ห้องสำหรับดักแด้ฟักเป็นตัวเต็มวัย ผสมพันธุ์ และวางไข่ แยกจากห้องเลี้ยงด้วยผนัง ประตูมีธรณียกสูง ต้องยกขาข้าม กันตัวเต็มวัยบินออก','หลังคาแบ่ง 3 ส่วนตามยาว 1 ส่วนเป็นหลังคาใสให้แสงลอด ถ้าไม่มีแสง BSF จะไม่ผสมพันธุ์ ผนังทิศตะวันตกของห้องนี้ก่อทึบ กันแดดบ่ายไม่ให้ห้องร้อนเกิน']},
+ {id:'pupa',name:'ชั้นดักแด้ 4 ชั้น',sz:'ชิดผนังทิศใต้ · เรียงตามวันที่',at:[2.5,1.95,.35],cam:[2.5,1.7,2.6],
+  t:['กระบะดักแด้วางเรียงตามวันที่เข้าห้อง ดักแด้อยู่ราว 10 วัน','กระบะไหนครบ 10 วันแล้วยังไม่ฟัก ดึงออกได้เลย ห้องจะได้ไม่เต็มไปด้วยกระบะที่ไม่ให้ผล']},
+ {id:'mist',name:'สปริงเกลอร์หัวพ่นฝอย',sz:'ใต้เพดานห้องฟักบิน',at:[2.5,2.45,1.5],cam:[1,1.4,2.7],
+  t:['พ่นละอองน้ำช่วงกลางวัน ไม่ให้ห้องร้อนเกินไป และรักษาความชื้นให้เหมาะกับการผสมพันธุ์']},
+ {id:'water',name:'ถาดน้ำ + ถ้วยน้ำตาล',sz:'ถาดสี่เหลี่ยม วางฟองน้ำ',at:[3.3,.95,2.1],cam:[2.2,1.6,2.8],
+  t:['ใส่น้ำแล้ววางฟองน้ำไว้ แมลงบินมาเกาะกินน้ำได้โดยไม่จมน้ำ','ในถาดมีถ้วยน้ำตาล ช่วงบินหาคู่แมลงจะแวะกินน้ำและน้ำหวาน แล้วบินไปหาคู่ต่อ']},
+ {id:'lure',name:'ถาดล่อวางไข่',sz:'ข้างถาดน้ำ',at:[4.25,1.15,2.1],cam:[3,1.7,2.85],
+  t:['ข้างในคล้ายชุดเลี้ยงไส้เดือน ด้านหน้าเป็นน้ำกลิ่นแรง ล่อให้ตัวเมียมาวางไข่','ด้านบนวางไม้สำหรับวางไข่ บังคับให้ BSF วางไข่จุดนี้จุดเดียว เก็บไข่ได้ง่าย']},
+ {id:'moat',name:'ร่องน้ำกันมด + ท่อระบายน้ำ',sz:'รอบตัวอาคาร',at:[-.45,.3,3],cam:[-3.2,2.4,1.2],
+  t:['ร่องน้ำล้อมรอบอาคารทั้งหลัง กันมดเดินเข้าห้อง','ห้องเลี้ยงกับห้องฟักบินมีทางระบายน้ำแยกกัน ล้างห้องไหนก็ระบายออกได้เลย']}
+];
+const hint=document.getElementById('hint'),info=document.getElementById('info'),chips=document.getElementById('chips'),lab=document.getElementById('labels');
+chips.innerHTML='<button data-v="walk">เดินเข้าห้อง</button><button data-v="roof">แสดงหลังคา</button>'+zones.map(z=>`<button data-id="${z.id}">${z.name}</button>`).join('');
+lab.innerHTML=zones.map(z=>`<button class="lb" data-id="${z.id}">${z.name}</button>`).join('');
+const stage=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(R.domElement);
+R.shadowMap.enabled=true;
+const S=new THREE.Scene();S.background=new THREE.Color(0xe9e1d0);
+const C=new THREE.PerspectiveCamera(50,1,0.05,100);
+const O=new THREE.OrbitControls(C,R.domElement);O.enableDamping=true;O.maxPolarAngle=Math.PI/2.02;O.minDistance=.3;O.maxDistance=26;
+S.add(new THREE.HemisphereLight(0xfff6e0,0x8a7a5c,0.9));
+const sun=new THREE.DirectionalLight(0xffffff,0.65);sun.position.set(7,12,-5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9});sun.target.position.set(2.5,0,5);S.add(sun,sun.target);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
+const grid=(c,n)=>{const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d');g.strokeStyle=c;g.lineWidth=n;for(let i=0;i<=64;i+=16){g.beginPath();g.moveTo(i,0);g.lineTo(i,64);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(64,i);g.stroke()}
+ const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};
+const meshMat=(c,n,rep)=>{const t=grid(c,n);t.repeat.set(rep,rep);return new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide,depthWrite:false,opacity:.75})};
+const mat={floor:M(0xc4bcae,{roughness:.3,metalness:.05}),block:M(0x9c968c),solid:M(0xd8d0c0,{transparent:true,opacity:.6}),
+ steel:M(0x6f7378,{roughness:.5,metalness:.4}),tray:M(0x2d2d2d),food:M(0x6b4a2b),bin:M(0x3d5a80),lid:M(0x2f4664),wood:M(0xa0784a),
+ water:M(0x6fa8c9,{roughness:.15}),sponge:M(0xe2c74a),sugar:M(0xf3efe6),lark:M(0x3b2a1a),door:M(0x7a5a3a,{transparent:true,opacity:.5}),
+ roof:M(0x8d9298,{metalness:.3,roughness:.5,side:THREE.DoubleSide}),clear:M(0xcfe6f2,{transparent:true,opacity:.35,roughness:.1,side:THREE.DoubleSide}),
+ mist:new THREE.MeshBasicMaterial({color:0xcfe6f2,transparent:true,opacity:.35}),drain:M(0x333333)};
+const scr=(w,h)=>meshMat('#3f4a2a',2,1),gal=()=>meshMat('#9aa3ab',1.2,1);
+const box=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=m.transparent?false:true;S.add(o);return o};
+const cyl=(r,h,m,x,y,z,s=24)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,s),m);o.position.set(x,y,z);o.castShadow=true;S.add(o);return o};
+const plane=(w,h,m,x,y,z,ry)=>{const t=m.map&&m.map.clone();if(t){t.needsUpdate=true;t.repeat.set(w*4,h*4);m=m.clone();m.map=t}
+ const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);o.position.set(x,y,z);o.rotation.y=ry;S.add(o);return o};
+const H=2.6,B=.45,T=.12;
+// floor (polished) + moat
+box(5.3,.12,10.3,mat.floor,2.5,-.06,5);
+const mw=.25,mo=.45;
+for(const [w,d,x,z] of [[5.3+2*mo+mw,mw,2.5,-mo],[5.3+2*mo+mw,mw,2.5,10+mo],[mw,10.3+2*mo,-mo,5],[mw,10.3+2*mo,5+mo,5]]){box(w,.06,d,mat.water,x,-.02,z)}
+// drains
+box(.2,.01,.2,mat.drain,2.5,.005,8.2);box(.2,.01,.2,mat.drain,1.2,.005,2.6);
+// walls: wall(len, x, z, ry, kind) kind: 'screen' = block 45cm + insect screen + galvanized; 'solid'
+const wall=(len,x,z,ry,kind)=>{
+ const a=ry?{w:T,d:len}:{w:len,d:T};
+ if(kind==='solid'){box(a.w,H,a.d,mat.solid,x,H/2,z);return}
+ box(a.w,B,a.d,mat.block,x,B/2,z);
+ const off=.06;
+ plane(len,H-B,scr(),x,B+(H-B)/2,z,ry?Math.PI/2:0);
+ plane(len,H-B,gal(),x+(ry?-off*(x<2.5?1:-1):0),B+(H-B)/2,z+(ry?0:off*(z<5?-1:1)),ry?Math.PI/2:0);
+};
+// feeding room z 3–10
+wall(5.1,2.5,10.03,0,'screen');            // N
+wall(5.6,5.03,6.8,1,'screen');             // W (เปิดโล่งรับลม)
+wall(4.6,-.03,5.3,1,'screen');             // E south of door (door z 8.1–9.0... gap)
+box(T,B,.9,mat.block,-.03,B/2,9.55);plane(.9,H-B,scr(),-.03,B+(H-B)/2,9.55,Math.PI/2);
+box(.06,2.05,.9,mat.door,-.03,1.03,8.6);    // entrance door z 8.15–9.05
+// fly room z 0–3
+wall(5.1,2.5,-.03,0,'screen');             // S
+wall(3,-.03,1.5,1,'screen');               // E
+wall(3,5.03,1.5,1,'solid');                // W solid (กันแดดบ่าย)
+// partition z=3 with door x 2.05–2.95 and threshold
+box(2.05,H,T,mat.solid,1.03,H/2,3);box(2.05,H,T,mat.solid,3.98,H/2,3);box(.9,.55,T,mat.solid,2.5,H-.27,3);
+box(.9,.2,.18,mat.block,2.5,.1,3);
+box(.9,1.85,.04,mat.door,2.5,1.13,3.04);
+// fan on north wall above bins
+const fan=new THREE.Group();fan.position.set(3.1,2.05,9.95);S.add(fan);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.3,.03,8,32),mat.steel);fan.add(ring);
+const blades=new THREE.Group();fan.add(blades);
+for(let i=0;i<4;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.26,.08,.01),M(0xdddddd));b.position.x=.14;const p=new THREE.Group();p.rotation.z=i*Math.PI/2;p.add(b);blades.add(p)}
+// food bins 2 rows x 5
+for(let r=0;r<2;r++)for(let i=0;i<5;i++){const x=2.3+i*.42,z=9.25+r*.42;cyl(.17,.6,mat.bin,x,.3,z);cyl(.18,.04,mat.lid,x,.62,z)}
+// tool shelf
+for(const y of[.1,.6,1.1,1.6]) box(.5,.03,1.1,mat.wood,4.65,y,9.25);
+for(const dz of[-.53,.53])for(const dx of[-.23,.23]) box(.04,1.7,.04,mat.steel,4.65+dx,.85,9.25+dz);
+cyl(.06,.08,mat.sugar,4.55,.68,8.95);cyl(.06,.08,mat.sugar,4.7,.68,9.05);box(.3,.03,.08,mat.wood,4.6,1.13,9.4);box(.06,.03,.35,mat.steel,4.6,1.14,9.0);
+// slope cells 1x1 m, x .1–1.1 ; trench x 1.1–1.3
+const cz=[3.6,4.75,5.9];
+for(const z0 of cz){
+ const fl=new THREE.Mesh(new THREE.BoxGeometry(1,.06,1),mat.floor);fl.position.set(.6,.14,z0+.5);fl.rotation.z=-.16;fl.receiveShadow=true;S.add(fl);
+ box(.06,.3,1,mat.floor,.07,.15,z0+.5);box(1.05,.3,.06,mat.floor,.6,.15,z0);box(1.05,.3,.06,mat.floor,.6,.15,z0+1);
+ const fd=new THREE.Mesh(new THREE.BoxGeometry(.55,.05,.75),mat.food);fd.position.set(.42,.24,z0+.5);fd.rotation.z=-.16;S.add(fd);
+ S.add(new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(.25,.45,z0+.5),.75,0xb5651d,.2,.14));
+}
+box(.2,.02,3.45,mat.block,1.2,.01,5.17);box(.05,.18,3.45,mat.floor,1.32,.09,5.17);
+for(let i=0;i<40;i++){const o=new THREE.Mesh(new THREE.CapsuleGeometry(.012,.04,2,6),mat.lark);o.rotation.x=Math.PI/2;o.rotation.y=Math.random()*3;o.position.set(1.12+Math.random()*.16,.035,3.5+Math.random()*3.3);S.add(o)}
+// condo shelves (west): 4 แถว x 4 ชั้น x 5 กระบะ
+for(const zc of[3.65,4.8,5.95,7.1]){
+ for(const y of[.15,.6,1.05,1.5]) box(1.9,.03,.6,mat.steel,3.95,y,zc);
+ box(1.9,.03,.6,mat.steel,3.95,1.95,zc);
+ for(const dx of[-.95,.95])for(const dz of[-.3,.3]) box(.04,2,.04,mat.steel,3.95+dx,1,zc+dz);
+ for(const y of[.15,.6,1.05,1.5])for(let i=0;i<5;i++){const x=3.2+i*.375;box(.34,.13,.5,mat.tray,x,y+.08,zc);box(.29,.02,.43,mat.food,x,y+.14,zc)}
+}
+// fly room: pupae shelf 4 tiers along S wall, trays shaded by date
+for(const y of[.2,.65,1.1,1.55]) box(4.4,.03,.5,mat.steel,2.5,y,.35);
+for(const x of[.3,1.4,2.5,3.6,4.7])for(const dz of[-.24,.24]) box(.04,1.75,.04,mat.steel,x,.88,.35+dz);
+let n=0;for(const y of[.2,.65,1.1,1.55])for(let i=0;i<5;i++){const k=(n++%10)/9;box(.7,.12,.4,mat.tray,.75+i*.875,y+.075,.35);box(.62,.02,.32,M(new THREE.Color().setHSL(.08,.45,.42-k*.3)),.75+i*.875,y+.14,.35)}
+// mist pipes + nozzles
+const mp=[]; for(const z of[1,2]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,4.6),mat.steel);p.rotation.z=Math.PI/2;p.position.set(2.5,2.45,z);S.add(p);
+ for(let i=0;i<5;i++){cyl(.03,.05,mat.steel,.7+i*.9,2.41,z);const c=new THREE.Mesh(new THREE.ConeGeometry(.22,.5,12,1,true),mat.mist);c.position.set(.7+i*.9,2.13,z);S.add(c);mp.push(c)}}
+// water tray on stand with sponge + sugar cup
+box(.7,.7,.5,mat.wood,3.3,.35,2.1);box(.55,.08,.4,mat.water,3.3,.74,2.1);box(.4,.06,.28,mat.sponge,3.25,.79,2.1);cyl(.05,.08,mat.sugar,3.5,.8,2.2);
+// lure tray: worm-bin style box + smelly water in front + egg wood above
+box(.6,.7,.5,mat.wood,4.25,.35,2.15);box(.55,.35,.45,M(0x4a4a4a),4.25,.88,2.2);box(.5,.04,.4,mat.food,4.25,1.06,2.2);
+box(.5,.1,.12,M(0x5c5a2e),4.25,.76,1.86);
+for(let i=0;i<5;i++) box(.3,.02,.05,mat.wood,4.25,1.18+i*.03,2.2);
+// adults (dots)
+const flies=[];for(let i=0;i<30;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.018,6,4),M(0x111111));f.position.set(.6+Math.random()*3.8,.9+Math.random()*1.3,.8+Math.random()*1.9);f.userData.p=Math.random()*6;S.add(f);flies.push(f)}
+// roof (toggle): feeding room metal; fly room 3 strips along length, middle clear
+const roof=new THREE.Group();S.add(roof);roof.visible=false;
+const rp=(w,d,m,x,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,.03,d),m);o.position.set(x,H+.15,z);roof.add(o)};
+rp(5.5,7.2,mat.roof,2.5,6.55);rp(5.5,1,mat.roof,2.5,.4);rp(5.5,1,mat.clear,2.5,1.4);rp(5.5,1.05,mat.roof,2.5,2.42);
+// bird stop strip under roof
+const bs=gal();for(const [w,x,z,ry] of[[5.1,2.5,-.09,0],[5.1,2.5,10.09,0],[10.1,-.09,5,Math.PI/2],[10.1,5.09,5,Math.PI/2]]){const t=bs.map.clone();t.needsUpdate=true;t.repeat.set(w*4,.6);const m=bs.clone();m.map=t;const o=new THREE.Mesh(new THREE.PlaneGeometry(w,.15),m);o.position.set(x,H+.07,z);o.rotation.y=ry;roof.add(o)}
+// compass
+const tag=(s,x,z)=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#5d6b2f';g.font='bold 90px Prompt,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(s,64,68);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));sp.scale.set(.7,.7,1);sp.position.set(x,.4,z);S.add(sp)};
+tag('S',2.5,-1.3);tag('N',2.5,11.3);tag('E',-1.3,5);tag('W',6.3,5);
+
+const home={p:[-6,9.5,15.5],t:[2.5,0,5]},walk={p:[.25,1.6,8.7],t:[4.6,.9,7.6]};
+let anim=null;
+const go=(p,t)=>{anim={p0:C.position.clone(),t0:O.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t),k:0}};
+C.position.set(...home.p);O.target.set(...home.t);
+const lbs=[...lab.children],cbs=[...chips.querySelectorAll('[data-id]')];
+const on=id=>{lbs.forEach(b=>b.classList.toggle('on',b.dataset.id===id));cbs.forEach(b=>b.classList.toggle('on',b.dataset.id===id))};
+const pick=id=>{const z=zones.find(q=>q.id===id);
+ info.innerHTML=`<h2>${z.name}</h2><p class="sz">${z.sz}</p>${z.t.map(s=>`<p>${s}</p>`).join('')}`;on(id);go(z.cam,z.at)};
+for(const b of[...lbs,...cbs]) b.addEventListener('click',()=>pick(b.dataset.id));
+const rb=chips.querySelector('[data-v=roof]');
+rb.addEventListener('click',()=>{roof.visible=!roof.visible;rb.classList.toggle('on',roof.visible);rb.textContent=roof.visible?'ซ่อนหลังคา':'แสดงหลังคา'});
+chips.querySelector('[data-v=walk]').addEventListener('click',()=>{on(null);go(walk.p,walk.t);info.innerHTML='<h2>เดินเข้าห้อง</h2><p class="sz">มุมที่เห็นตอนเปิดประตูเข้ามา</p><p>ตรงหน้าคือถังเศษอาหาร ด้านในสุดคือชั้นวางอุปกรณ์ ซ้ายมือเป็นพื้นสโลปกับร่องหนอนดำ ขวามือไกลออกไปคือชั้นเลี้ยงแบบคอนโด และผนังกั้นห้องฟักบินที่มีธรณีประตู</p>'});
+const intro='<h2>ห้องเดียว ครบทั้งวงจร</h2><p class="sz">อาคาร 5 × 10 ม. · ห้องเลี้ยงหนอน 5 × 7 ม. + ห้องฟักบิน 3 × 5 ม.</p><p>เดินเข้าจากประตูฝั่งตะวันออก เจอถังเศษอาหารและชั้นอุปกรณ์ ฝั่งตะวันตกเลี้ยงหนอนในชั้นแบบคอนโด หนอนแก่แล้วยกมาเทบนพื้นสโลป ให้หนอนดำไต่ลงร่องเอง แล้วเอาไปเข้าห้องฟักบินฝั่งใต้ ซึ่งมีแสงจากหลังคาใส สปริงเกลอร์ ถาดน้ำ และถาดล่อวางไข่</p><p>แตะชื่อโซนหรือป้ายในโมเดลเพื่อซูมเข้าไปดู</p>';
+document.getElementById('reset').addEventListener('click',()=>{go(home.p,home.t);on(null);info.innerHTML=intro});
+info.innerHTML=intro;
+const v=new THREE.Vector3();
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
+new ResizeObserver(size).observe(stage);size();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tm=0;
+const frame=()=>{
+ if(anim){anim.k=reduce?1:Math.min(1,anim.k+.04);const e=1-(1-anim.k)**3;C.position.lerpVectors(anim.p0,anim.p1,e);O.target.lerpVectors(anim.t0,anim.t1,e);if(anim.k>=1)anim=null}
+ if(!reduce){tm+=.016;blades.rotation.z-=.3;flies.forEach(f=>{f.position.y+=Math.sin(tm*3+f.userData.p)*.003;f.position.x+=Math.cos(tm*2+f.userData.p)*.004});mp.forEach((c,i)=>c.material.opacity=.25+.12*Math.sin(tm*2+i))}
+ O.update();R.render(S,C);
+ const w=stage.clientWidth,h=stage.clientHeight;
+ zones.forEach((z,i)=>{v.set(...z.at).project(C);const b=lbs[i];
+  if(v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05){b.classList.add('hid');return}
+  b.classList.remove('hid');b.style.left=((v.x+1)/2*w)+'px';b.style.top=((1-v.y)/2*h)+'px'})};
+const loop=()=>{requestAnimationFrame(loop);frame()};
+hint.textContent='ลากเพื่อหมุน · ถ่างนิ้วเพื่อซูม';
+window.__frame=frame;window.__go=(p,t)=>{C.position.set(...p);O.target.set(...t);anim=null};
+loop();
+}
+</script>
+</body>
+</html>
